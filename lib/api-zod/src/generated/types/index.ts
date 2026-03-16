@@ -6,4 +6,16 @@
  * OpenAPI spec version: 0.1.0
  */
 
+export * from "./errorResponse";
 export * from "./healthStatus";
+export * from "./packingCategory";
+export * from "./packingItem";
+export * from "./packingListResponse";
+export * from "./travelTip";
+export * from "./travelTipType";
+export * from "./tripDetails";
+export * from "./tripDetailsAccommodation";
+export * from "./tripDetailsGender";
+export * from "./tripDetailsSeason";
+export * from "./tripDetailsTripType";
+export * from "./tripDetailsWeatherSensitivity";

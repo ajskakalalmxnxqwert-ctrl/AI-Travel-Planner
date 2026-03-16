@@ -1,0 +1,190 @@
+Create a web tool called **“AI Travel Packing List Generator”** that helps travelers generate a personalized packing checklist based on their trip details.
+
+The tool should have a **simple, fast, and mobile-friendly interface**.
+
+MAIN FEATURES
+
+1. Trip Details Input Form
+   Users should enter:
+
+* Destination (City / Country)
+* Trip duration (number of days)
+* Travel season (summer, winter, monsoon, spring)
+* Trip type (business, vacation, adventure, beach, hiking, camping, city trip)
+* Planned activities (hiking, swimming, skiing, sightseeing, business meetings, etc.)
+* Gender (optional)
+* Accommodation type (hotel, hostel, camping, Airbnb)
+* Weather sensitivity (normal / cold sensitive / heat sensitive)
+
+2. AI Packing Suggestions
+   Use AI logic to generate smart packing suggestions based on:
+
+* Destination climate
+* Travel season
+* Activities selected
+* Trip duration
+
+Example:
+If destination = Bali
+Activities = beach + swimming
+The AI should suggest:
+
+* Swimsuit
+* Flip flops
+* Sunscreen
+* Sunglasses
+* Beach towel
+* Waterproof phone case
+
+If destination = Switzerland in winter
+Suggest:
+
+* Thermal wear
+* Winter jacket
+* Gloves
+* Snow boots
+* Hand warmers
+
+3. Automatic Packing Categories
+
+The tool should automatically generate a checklist divided into categories:
+
+Clothing
+
+* Shirts
+* Pants
+* Jackets
+* Underwear
+* Sleepwear
+
+Toiletries
+
+* Toothbrush
+* Toothpaste
+* Shampoo
+* Deodorant
+* Razor
+
+Electronics
+
+* Phone charger
+* Power bank
+* Travel adapter
+* Headphones
+
+Documents
+
+* Passport
+* Travel tickets
+* Hotel reservations
+* Insurance documents
+
+Travel Essentials
+
+* Water bottle
+* Travel pillow
+* Backpack
+* First aid kit
+
+Activity Specific Items
+These should change dynamically based on activities.
+
+Examples:
+Hiking:
+
+* Hiking boots
+* Trekking poles
+* Hydration pack
+
+Beach:
+
+* Swimsuit
+* Sunscreen
+* Beach towel
+
+Business:
+
+* Formal clothes
+* Laptop
+* Notebook
+
+4. Smart Quantity Calculation
+
+Based on trip length:
+Example:
+3 day trip:
+
+* 3 shirts
+* 3 underwear
+* 2 pants
+
+7 day trip:
+
+* 5–7 shirts
+* 7 underwear
+* 3–4 pants
+
+5. Interactive Checklist
+
+Users should be able to:
+
+* Check items
+* Add custom items
+* Remove items
+* Edit quantities
+
+6. Export Options
+
+Allow users to:
+
+* Download packing list as PDF
+* Copy list
+* Print packing checklist
+
+7. Extra AI Suggestions Section
+
+Add a section called:
+“AI Travel Tips for Your Destination”
+
+Example output:
+
+* Weather advice
+* Local travel tips
+* Safety tips
+* Cultural tips
+
+8. UI Requirements
+
+Design should include:
+
+* Clean card layout
+* Progress indicator showing packing completion
+* Icons for each category
+* Responsive design for mobile
+
+9. SEO Requirements
+
+Page title:
+AI Travel Packing List Generator – Smart Packing Checklist
+
+Meta description:
+Generate a personalized travel packing checklist using AI. Get packing suggestions based on destination, weather, trip duration, and activities.
+
+10. Performance
+
+The tool should:
+
+* Load in under 2 seconds
+* Work without login
+* Use minimal API calls
+
+11. Optional Enhancements
+
+Add:
+
+* Weather API integration for destination
+* Save packing list locally in browser
+* Share packing list link
+
+Goal:
+Create a **fast, useful travel tool that travelers can use instantly to generate a personalized packing list with AI recommendations.**

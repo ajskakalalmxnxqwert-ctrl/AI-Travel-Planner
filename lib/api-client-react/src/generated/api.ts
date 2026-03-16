@@ -5,18 +5,26 @@
  * API specification
  * OpenAPI spec version: 0.1.0
  */
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import type {
+  MutationFunction,
   QueryFunction,
   QueryKey,
+  UseMutationOptions,
+  UseMutationResult,
   UseQueryOptions,
   UseQueryResult,
 } from "@tanstack/react-query";
 
-import type { HealthStatus } from "./api.schemas";
+import type {
+  ErrorResponse,
+  HealthStatus,
+  PackingListResponse,
+  TripDetails,
+} from "./api.schemas";
 
 import { customFetch } from "../custom-fetch";
-import type { ErrorType } from "../custom-fetch";
+import type { ErrorType, BodyType } from "../custom-fetch";
 
 type AwaitedInput<T> = PromiseLike<T> | T;
 
@@ -99,3 +107,90 @@ export function useHealthCheck<
 
   return { ...query, queryKey: queryOptions.queryKey };
 }
+
+/**
+ * Generates a personalized packing list based on trip details
+ * @summary Generate AI packing list
+ */
+export const getGeneratePackingListUrl = () => {
+  return `/api/packing/generate`;
+};
+
+export const generatePackingList = async (
+  tripDetails: TripDetails,
+  options?: RequestInit,
+): Promise<PackingListResponse> => {
+  return customFetch<PackingListResponse>(getGeneratePackingListUrl(), {
+    ...options,
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...options?.headers },
+    body: JSON.stringify(tripDetails),
+  });
+};
+
+export const getGeneratePackingListMutationOptions = <
+  TError = ErrorType<ErrorResponse>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof generatePackingList>>,
+    TError,
+    { data: BodyType<TripDetails> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof generatePackingList>>,
+  TError,
+  { data: BodyType<TripDetails> },
+  TContext
+> => {
+  const mutationKey = ["generatePackingList"];
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation &&
+      "mutationKey" in options.mutation &&
+      options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof generatePackingList>>,
+    { data: BodyType<TripDetails> }
+  > = (props) => {
+    const { data } = props ?? {};
+
+    return generatePackingList(data, requestOptions);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type GeneratePackingListMutationResult = NonNullable<
+  Awaited<ReturnType<typeof generatePackingList>>
+>;
+export type GeneratePackingListMutationBody = BodyType<TripDetails>;
+export type GeneratePackingListMutationError = ErrorType<ErrorResponse>;
+
+/**
+ * @summary Generate AI packing list
+ */
+export const useGeneratePackingList = <
+  TError = ErrorType<ErrorResponse>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof generatePackingList>>,
+    TError,
+    { data: BodyType<TripDetails> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationResult<
+  Awaited<ReturnType<typeof generatePackingList>>,
+  TError,
+  { data: BodyType<TripDetails> },
+  TContext
+> => {
+  return useMutation(getGeneratePackingListMutationOptions(options));
+};

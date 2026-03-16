@@ -8,3 +8,138 @@
 export interface HealthStatus {
   status: string;
 }
+
+/**
+ * Travel season
+ */
+export type TripDetailsSeason =
+  (typeof TripDetailsSeason)[keyof typeof TripDetailsSeason];
+
+export const TripDetailsSeason = {
+  summer: "summer",
+  winter: "winter",
+  monsoon: "monsoon",
+  spring: "spring",
+  autumn: "autumn",
+} as const;
+
+/**
+ * Type of trip
+ */
+export type TripDetailsTripType =
+  (typeof TripDetailsTripType)[keyof typeof TripDetailsTripType];
+
+export const TripDetailsTripType = {
+  business: "business",
+  vacation: "vacation",
+  adventure: "adventure",
+  beach: "beach",
+  hiking: "hiking",
+  camping: "camping",
+  city_trip: "city_trip",
+} as const;
+
+/**
+ * Optional gender for personalized suggestions
+ */
+export type TripDetailsGender =
+  (typeof TripDetailsGender)[keyof typeof TripDetailsGender];
+
+export const TripDetailsGender = {
+  male: "male",
+  female: "female",
+  non_binary: "non_binary",
+  prefer_not_to_say: "prefer_not_to_say",
+} as const;
+
+/**
+ * Type of accommodation
+ */
+export type TripDetailsAccommodation =
+  (typeof TripDetailsAccommodation)[keyof typeof TripDetailsAccommodation];
+
+export const TripDetailsAccommodation = {
+  hotel: "hotel",
+  hostel: "hostel",
+  camping: "camping",
+  airbnb: "airbnb",
+  resort: "resort",
+} as const;
+
+/**
+ * Weather sensitivity level
+ */
+export type TripDetailsWeatherSensitivity =
+  (typeof TripDetailsWeatherSensitivity)[keyof typeof TripDetailsWeatherSensitivity];
+
+export const TripDetailsWeatherSensitivity = {
+  normal: "normal",
+  cold_sensitive: "cold_sensitive",
+  heat_sensitive: "heat_sensitive",
+} as const;
+
+export interface TripDetails {
+  /** City and/or country destination */
+  destination: string;
+  /**
+   * Number of days for the trip
+   * @minimum 1
+   * @maximum 365
+   */
+  days: number;
+  /** Travel season */
+  season: TripDetailsSeason;
+  /** Type of trip */
+  tripType: TripDetailsTripType;
+  /** List of planned activities */
+  activities: string[];
+  /** Optional gender for personalized suggestions */
+  gender?: TripDetailsGender;
+  /** Type of accommodation */
+  accommodation: TripDetailsAccommodation;
+  /** Weather sensitivity level */
+  weatherSensitivity: TripDetailsWeatherSensitivity;
+}
+
+export interface PackingItem {
+  id: string;
+  name: string;
+  /** @minimum 1 */
+  quantity: number;
+  category: string;
+  checked: boolean;
+}
+
+export interface PackingCategory {
+  id: string;
+  name: string;
+  icon: string;
+  items: PackingItem[];
+}
+
+export type TravelTipType = (typeof TravelTipType)[keyof typeof TravelTipType];
+
+export const TravelTipType = {
+  weather: "weather",
+  local: "local",
+  safety: "safety",
+  cultural: "cultural",
+} as const;
+
+export interface TravelTip {
+  type: TravelTipType;
+  title: string;
+  description: string;
+}
+
+export interface PackingListResponse {
+  destination: string;
+  categories: PackingCategory[];
+  travelTips: TravelTip[];
+  totalItems: number;
+}
+
+export interface ErrorResponse {
+  error: string;
+  message: string;
+}

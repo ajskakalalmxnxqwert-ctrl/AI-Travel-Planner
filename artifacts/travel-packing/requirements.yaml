@@ -1,0 +1,23 @@
+packages:
+  "framer-motion": "For premium page transitions and interactive micro-animations"
+  "react-hook-form": "For robust trip details form state management"
+  "@hookform/resolvers": "For Zod validation integration with react-hook-form"
+  "zod": "For form schema validation"
+  "jspdf": "For generating downloadable PDF packing lists"
+  "jspdf-autotable": "For formatting the checklist into a nice table in the PDF"
+  "canvas-confetti": "For celebration animation when the packing list is 100% complete"
+  "clsx": "For conditional class name joining"
+  "tailwind-merge": "For resolving Tailwind class conflicts"
+  "@types/canvas-confetti": "Types for canvas-confetti"
+
+images:
+  - path: "artifacts/travel-packing/public/images/logo-mark.png"
+    description: "A minimal, modern geometric logo mark for a travel app, combining a suitcase and an airplane shape, vibrant cerulean blue gradient, transparent background"
+    aspect_ratio: "1:1"
+  - path: "artifacts/travel-packing/public/images/empty-illustration.png"
+    description: "A beautiful, modern flat illustration of an open empty suitcase with travel items floating around it, vibrant colors, clean vector style"
+    aspect_ratio: "4:3"
+
+notes:
+  - The API hook `useGeneratePackingList` takes `{ data: TripDetails }` as its argument based on the Orval generation.
+  - Using localStorage to persist the generated packing list across reloads.

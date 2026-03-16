@@ -14,3 +14,71 @@ import * as zod from "zod";
 export const HealthCheckResponse = zod.object({
   status: zod.string(),
 });
+
+/**
+ * Generates a personalized packing list based on trip details
+ * @summary Generate AI packing list
+ */
+export const generatePackingListBodyDaysMax = 365;
+
+export const GeneratePackingListBody = zod.object({
+  destination: zod.string().describe("City and\/or country destination"),
+  days: zod
+    .number()
+    .min(1)
+    .max(generatePackingListBodyDaysMax)
+    .describe("Number of days for the trip"),
+  season: zod
+    .enum(["summer", "winter", "monsoon", "spring", "autumn"])
+    .describe("Travel season"),
+  tripType: zod
+    .enum([
+      "business",
+      "vacation",
+      "adventure",
+      "beach",
+      "hiking",
+      "camping",
+      "city_trip",
+    ])
+    .describe("Type of trip"),
+  activities: zod.array(zod.string()).describe("List of planned activities"),
+  gender: zod
+    .enum(["male", "female", "non_binary", "prefer_not_to_say"])
+    .optional()
+    .describe("Optional gender for personalized suggestions"),
+  accommodation: zod
+    .enum(["hotel", "hostel", "camping", "airbnb", "resort"])
+    .describe("Type of accommodation"),
+  weatherSensitivity: zod
+    .enum(["normal", "cold_sensitive", "heat_sensitive"])
+    .describe("Weather sensitivity level"),
+});
+
+export const GeneratePackingListResponse = zod.object({
+  destination: zod.string(),
+  categories: zod.array(
+    zod.object({
+      id: zod.string(),
+      name: zod.string(),
+      icon: zod.string(),
+      items: zod.array(
+        zod.object({
+          id: zod.string(),
+          name: zod.string(),
+          quantity: zod.number().min(1),
+          category: zod.string(),
+          checked: zod.boolean(),
+        }),
+      ),
+    }),
+  ),
+  travelTips: zod.array(
+    zod.object({
+      type: zod.enum(["weather", "local", "safety", "cultural"]),
+      title: zod.string(),
+      description: zod.string(),
+    }),
+  ),
+  totalItems: zod.number(),
+});
