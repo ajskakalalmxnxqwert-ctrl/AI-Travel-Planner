@@ -88,7 +88,7 @@ router.post("/generate", async (req: Request, res: Response) => {
   try {
     const completion = await openai.chat.completions.create({
       model: "gpt-5-mini",
-      max_completion_tokens: 4096,
+      max_completion_tokens: 8192,
       messages: [
         { role: "system", content: buildSystemPrompt() },
         { role: "user", content: buildUserPrompt(details) },
