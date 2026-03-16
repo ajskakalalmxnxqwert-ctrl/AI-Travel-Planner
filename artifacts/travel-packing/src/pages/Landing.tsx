@@ -245,7 +245,7 @@ export default function Landing() {
                   {generateMutation.isPending ? (
                     <>
                       <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin mr-3"></div>
-                      Generating your list...
+                      AI is crafting your list… (up to 30s)
                     </>
                   ) : (
                     <>
