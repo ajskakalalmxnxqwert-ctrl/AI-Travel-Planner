@@ -12,6 +12,108 @@ function getClothingQty(days: number) {
   return           { shirts: 10, pants: 6, underwear: 14, socks: 10, sleep: 4 };
 }
 
+const ACTIVITY_ITEMS: Record<string, Array<{ name: string; quantity: number }>> = {
+  swimming: [
+    { name: "Swimsuit", quantity: 2 },
+    { name: "Rash guard", quantity: 1 },
+    { name: "Beach towel", quantity: 1 },
+    { name: "Reef-safe sunscreen SPF 30+", quantity: 1 },
+    { name: "Waterproof sandals", quantity: 1 },
+    { name: "Dry bag / waterproof phone case", quantity: 1 },
+  ],
+  hiking: [
+    { name: "Hiking boots", quantity: 1 },
+    { name: "Trekking poles", quantity: 1 },
+    { name: "Moisture-wicking socks", quantity: 3 },
+    { name: "Daypack (20-30L)", quantity: 1 },
+    { name: "Trail map / GPS app", quantity: 1 },
+    { name: "Energy bars / trail mix", quantity: 5 },
+    { name: "Blister prevention bandages", quantity: 1 },
+  ],
+  skiing: [
+    { name: "Ski jacket & pants", quantity: 1 },
+    { name: "Thermal base layer", quantity: 2 },
+    { name: "Ski gloves", quantity: 1 },
+    { name: "Ski goggles", quantity: 1 },
+    { name: "Helmet", quantity: 1 },
+    { name: "Neck gaiter / balaclava", quantity: 1 },
+    { name: "Hand warmers", quantity: 4 },
+  ],
+  sightseeing: [
+    { name: "Comfortable walking shoes", quantity: 1 },
+    { name: "Lightweight daypack", quantity: 1 },
+    { name: "Reusable water bottle", quantity: 1 },
+    { name: "Portable phone charger", quantity: 1 },
+    { name: "Guidebook / city map", quantity: 1 },
+    { name: "Sunglasses", quantity: 1 },
+  ],
+  shopping: [
+    { name: "Foldable tote bag", quantity: 2 },
+    { name: "Extra luggage space / collapsible bag", quantity: 1 },
+    { name: "Comfortable shoes for long walks", quantity: 1 },
+    { name: "Small crossbody bag / money belt", quantity: 1 },
+  ],
+  camping: [
+    { name: "Tent", quantity: 1 },
+    { name: "Sleeping bag", quantity: 1 },
+    { name: "Sleeping pad / mat", quantity: 1 },
+    { name: "Headlamp + extra batteries", quantity: 1 },
+    { name: "Camp stove & fuel", quantity: 1 },
+    { name: "Cookware set", quantity: 1 },
+    { name: "Multi-tool / knife", quantity: 1 },
+    { name: "Firestarter / matches", quantity: 1 },
+    { name: "Bear canister / food storage", quantity: 1 },
+  ],
+  cycling: [
+    { name: "Bike helmet", quantity: 1 },
+    { name: "Cycling shorts (padded)", quantity: 2 },
+    { name: "Cycling gloves", quantity: 1 },
+    { name: "Bike lock", quantity: 1 },
+    { name: "Repair kit (tube, pump, levers)", quantity: 1 },
+    { name: "Reflective gear / lights", quantity: 1 },
+  ],
+  surfing: [
+    { name: "Surfboard (or rental reservation)", quantity: 1 },
+    { name: "Wetsuit", quantity: 1 },
+    { name: "Surf wax", quantity: 1 },
+    { name: "Rash guard", quantity: 1 },
+    { name: "Board shorts / bikini", quantity: 2 },
+    { name: "Reef-safe sunscreen", quantity: 1 },
+    { name: "Leash", quantity: 1 },
+  ],
+  meetings: [
+    { name: "Laptop & charger", quantity: 1 },
+    { name: "Notebook & pens", quantity: 1 },
+    { name: "Business cards", quantity: 20 },
+    { name: "Presentation clicker", quantity: 1 },
+    { name: "Portable monitor / HDMI adapter", quantity: 1 },
+    { name: "Professional attire (extra outfit)", quantity: 2 },
+  ],
+  nightlife: [
+    { name: "Smart casual outfit", quantity: 2 },
+    { name: "Dress shoes / heels", quantity: 1 },
+    { name: "Small clutch / wristlet", quantity: 1 },
+    { name: "Portable breath mints", quantity: 1 },
+    { name: "Cash for cover charges / tips", quantity: 1 },
+  ],
+};
+
+function buildActivityItems(activities: string[]) {
+  const seen = new Set<string>();
+  const result: Array<{ name: string; quantity: number }> = [];
+  for (const act of activities) {
+    const key = act.toLowerCase().replace(/\s+/g, "_");
+    const items = ACTIVITY_ITEMS[key] ?? ACTIVITY_ITEMS[act.toLowerCase()] ?? [];
+    for (const item of items) {
+      if (!seen.has(item.name.toLowerCase())) {
+        seen.add(item.name.toLowerCase());
+        result.push(item);
+      }
+    }
+  }
+  return result;
+}
+
 function buildBaseCategories(details: {
   destination: string;
   days: number;
@@ -91,50 +193,32 @@ function buildBaseCategories(details: {
   ];
 }
 
-async function getAiActivityItemsAndTips(details: {
+async function getAiTravelTips(details: {
   destination: string;
   days: number;
   season: string;
   tripType: string;
   activities: string[];
-  accommodation: string;
-  weatherSensitivity: string;
-}): Promise<{
-  activityItems: Array<{ name: string; quantity: number }>;
-  travelTips: Array<{ type: string; title: string; description: string }>;
-}> {
-  const prompt = `For a ${details.days}-day ${details.season} trip to ${details.destination} (${details.tripType.replace(/_/g, " ")}, staying at ${details.accommodation}), planned activities: ${details.activities.join(", ")}.
-
-Return ONLY this JSON (no explanation):
-{
-  "activityItems": [
-    {"name": "item name", "quantity": 1}
-  ],
-  "travelTips": [
-    {"type": "weather", "title": "Weather Advice", "description": "2-3 sentence tip"},
-    {"type": "local", "title": "Local Tips", "description": "2-3 sentence tip"},
-    {"type": "safety", "title": "Safety Tips", "description": "2-3 sentence tip"},
-    {"type": "cultural", "title": "Cultural Tips", "description": "2-3 sentence tip"}
-  ]
-}
-
-activityItems: 8-12 specific gear items needed for these activities at this destination/season. Be specific and practical.`;
+}): Promise<Array<{ type: string; title: string; description: string }>> {
+  const prompt = `Give 4 short travel tips for a ${details.days}-day ${details.season} ${details.tripType} trip to ${details.destination} (activities: ${details.activities.join(", ")}).
+Return ONLY this JSON, each description max 2 sentences:
+[
+  {"type":"weather","title":"Weather Advice","description":"..."},
+  {"type":"local","title":"Local Tips","description":"..."},
+  {"type":"safety","title":"Safety Tips","description":"..."},
+  {"type":"cultural","title":"Cultural Tips","description":"..."}
+]`;
 
   const completion = await openai.chat.completions.create({
     model: "gpt-5-nano",
-    max_completion_tokens: 8192,
+    max_completion_tokens: 400,
     messages: [{ role: "user", content: prompt }],
   });
 
   const rawContent = completion.choices[0]?.message?.content ?? "";
-  const jsonMatch = rawContent.match(/```(?:json)?\s*([\s\S]*?)```/) ?? rawContent.match(/(\{[\s\S]*\})/);
+  const jsonMatch = rawContent.match(/```(?:json)?\s*([\s\S]*?)```/) ?? rawContent.match(/(\[[\s\S]*\])/);
   const jsonStr = jsonMatch ? jsonMatch[1].trim() : rawContent.trim();
-
-  const parsed = JSON.parse(jsonStr);
-  return {
-    activityItems: parsed.activityItems ?? [],
-    travelTips: parsed.travelTips ?? [],
-  };
+  return JSON.parse(jsonStr);
 }
 
 router.post("/generate", async (req: Request, res: Response) => {
@@ -147,11 +231,15 @@ router.post("/generate", async (req: Request, res: Response) => {
   const details = parsed.data;
 
   try {
-    // Build standard categories instantly with rule-based logic
     const baseCategories = buildBaseCategories(details);
+    const activityItems = buildActivityItems(details.activities);
 
-    // Call AI only for activity-specific items + travel tips (much smaller/faster)
-    const { activityItems, travelTips } = await getAiActivityItemsAndTips(details);
+    const tipsPromise = getAiTravelTips(details).catch(() => [
+      { type: "weather", title: "Weather Advice", description: `Check the local forecast for ${details.destination} before you leave and pack accordingly.` },
+      { type: "local", title: "Local Tips", description: "Learn a few words in the local language and keep small cash for tips and local transport." },
+      { type: "safety", title: "Safety Tips", description: "Keep copies of your important documents and share your itinerary with someone at home." },
+      { type: "cultural", title: "Cultural Tips", description: "Research local customs and dress codes, especially when visiting religious or traditional sites." },
+    ]);
 
     const allCategories = [
       ...baseCategories.map((cat) => ({
@@ -164,7 +252,7 @@ router.post("/generate", async (req: Request, res: Response) => {
           checked: false,
         })),
       })),
-      {
+      ...(activityItems.length > 0 ? [{
         id: "activity_specific",
         name: "Activity Essentials",
         icon: "star",
@@ -175,9 +263,10 @@ router.post("/generate", async (req: Request, res: Response) => {
           category: "activity_specific",
           checked: false,
         })),
-      },
+      }] : []),
     ];
 
+    const travelTips = await tipsPromise;
     const totalItems = allCategories.reduce((sum, cat) => sum + cat.items.length, 0);
 
     res.json({
