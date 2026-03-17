@@ -7,6 +7,7 @@ import { ChevronLeft, Copy, Printer, Download, Sparkles, LayoutGrid } from "luci
 import { usePackingStore } from "@/store/use-packing-store";
 import { copyListToClipboard, downloadListAsPDF } from "@/lib/export-utils";
 import { Navbar } from "@/components/layout/Navbar";
+import { Footer } from "@/components/layout/Footer";
 import { CategoryCard } from "@/components/packing/CategoryCard";
 import { TravelTipCard } from "@/components/packing/TravelTipCard";
 import { Button } from "@/components/ui/Button";
@@ -63,7 +64,7 @@ export default function PackingList() {
   };
 
   return (
-    <div className="min-h-screen bg-background flex flex-col pb-20">
+    <div className="min-h-screen bg-background flex flex-col">
       <Navbar />
       
       {/* Sticky Progress & Toolbar */}
@@ -163,6 +164,7 @@ export default function PackingList() {
         )}
 
       </main>
+      <Footer />
     </div>
   );
 }

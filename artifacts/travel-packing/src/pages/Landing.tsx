@@ -4,13 +4,14 @@ import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { motion } from "framer-motion";
-import { MapPin, Calendar, Briefcase, Sparkles, AlertCircle } from "lucide-react";
+import { MapPin, Calendar, Briefcase, Sparkles, AlertCircle, Luggage } from "lucide-react";
 
 import { useGeneratePackingList } from "@workspace/api-client-react";
 import type { TripDetails } from "@workspace/api-client-react";
 import { usePackingStore } from "@/store/use-packing-store";
 
 import { Navbar } from "@/components/layout/Navbar";
+import { Footer } from "@/components/layout/Footer";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { ActivityChips } from "@/components/packing/ActivityChips";
@@ -59,7 +60,6 @@ export default function Landing() {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <Navbar />
-      
       <main className="flex-1 flex flex-col items-center justify-center py-12 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
         
         {/* Background Unsplash Image with Overlay */}
@@ -92,15 +92,15 @@ export default function Landing() {
               transition={{ delay: 0.1 }}
               className="text-4xl sm:text-5xl lg:text-6xl font-black text-foreground mb-4"
             >
-              Pack smarter, <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">travel better.</span>
+              Your Perfect Trip <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">Starts Here.</span>
             </motion.h1>
             <motion.p 
               initial={{ y: 20, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ delay: 0.2 }}
-              className="text-lg text-muted-foreground max-w-2xl mx-auto"
+              className="text-lg text-muted-foreground max-w-2xl mx-auto font-medium"
             >
-              Tell us about your trip, and our AI will generate the perfect, personalized packing checklist so you never forget the essentials again.
+              Generate a personalized packing checklist tailored to your destination, weather, and activities in seconds.
             </motion.p>
           </div>
 
@@ -108,9 +108,18 @@ export default function Landing() {
             initial={{ y: 40, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 0.3, type: "spring", stiffness: 100 }}
-            className="bg-card/80 backdrop-blur-2xl rounded-3xl p-6 sm:p-8 shadow-2xl border border-white/20 dark:border-white/10"
+            className="bg-card/80 backdrop-blur-2xl rounded-3xl shadow-2xl border border-white/20 dark:border-white/10 overflow-hidden"
           >
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+            {/* Card Header — matches reference site */}
+            <div className="bg-primary/5 rounded-t-3xl border-b border-primary/10 px-6 sm:px-8 pt-6 pb-5">
+              <div className="flex items-center gap-2 mb-1">
+                <Luggage className="text-primary w-5 h-5" />
+                <h2 className="text-xl font-bold text-foreground">Trip Details</h2>
+              </div>
+              <p className="text-sm text-muted-foreground">Fill in your travel information to generate your personalized packing list.</p>
+            </div>
+
+            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 p-6 sm:p-8">
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {/* Destination */}
@@ -264,6 +273,7 @@ export default function Landing() {
           </motion.div>
         </div>
       </main>
+      <Footer />
     </div>
   );
 }
